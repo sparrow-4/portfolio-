@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Yabi — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#071022; --card:#0b1220; --accent1:#7c3aed; --accent2:#06b6d4; --glass: rgba(255,255,255,0.03);
+      --text:#e6eef8; --muted:#9fb0c8; --glass-strong: rgba(255,255,255,0.05);
+      font-family: 'Inter', system-ui, Arial, sans-serif;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg),#041022 70%);color:var(--text);-webkit-font-smoothing:antialiased}
+    a{color:inherit}
+
+    .container{max-width:1200px;margin:0 auto;padding:32px}
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0;gap:12px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:52px;height:52px;border-radius:12px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:900;color:white;font-size:20px;box-shadow:0 8px 30px rgba(7,18,34,0.6)}
+    nav{display:flex;gap:18px}
+    nav a{color:var(--muted);text-decoration:none;font-weight:700}
+
+    /* layout */
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:28px;align-items:center;padding:28px 0}
+    .hero-left h1{font-size:48px;margin:0 0 10px;line-height:1}
+    .lead{color:var(--muted);line-height:1.6}
+    .cta{display:flex;gap:12px;margin-top:18px}
+    .btn{background:linear-gradient(90deg,var(--accent1),var(--accent2));border:none;padding:11px 18px;border-radius:12px;color:white;font-weight:800;cursor:pointer;box-shadow:0 10px 25px rgba(7,18,34,0.6)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--text)}
+
+    /* card and 3D canvas */
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:16px;padding:14px;box-shadow:0 12px 40px rgba(2,6,23,0.7);backdrop-filter:blur(6px)}
+    #scene{width:100%;height:420px;border-radius:12px;display:block}
+
+    /* sections */
+    section h2{margin:8px 0 12px;font-size:20px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:12px}
+    .proj{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.00));padding:16px;border-radius:12px;transform-style:preserve-3d;transition:transform 220ms cubic-bezier(.2,.9,.2,1), box-shadow 220ms}
+    .proj:hover{transform:translateY(-10px) rotateX(4deg) rotateY(-6deg);box-shadow:0 30px 60px rgba(2,6,23,0.6)}
+    .proj h3{margin:0 0 6px}
+    .meta{font-size:13px;color:var(--muted)}
+
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .about-card{padding:14px;border-radius:12px;background:var(--card);}
+
+    .skills{display:flex;gap:10px;flex-wrap:wrap}
+    .skill{padding:6px 10px;border-radius:999px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:var(--muted);font-weight:700}
+
+    footer{border-top:1px solid rgba(255,255,255,0.03);padding:18px 0;margin-top:28px;color:var(--muted);text-align:center}
+
+    /* responsive */
+    @media(max-width:1000px){.hero{grid-template-columns:1fr;}.grid{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:600px){.grid{grid-template-columns:1fr}header{flex-direction:column;align-items:flex-start}}
+
+    /* subtle floating background particles (CSS fallback for no-webgl) */
+    .bg-particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0.6}
+  </style>
+</head>
+<body>
+  <div class="bg-particles" aria-hidden>
+    <canvas id="particleBg"></canvas>
+  </div>
+
+  <div class="container" style="position:relative;z-index:1">
+    <header>
+      <div class="brand">
+        <div class="logo">Y</div>
+        <div>
+          <div style="font-weight:900">MUHAMMED THOYYIB KK</div>
+          <div style="font-size:12px;color:var(--muted)">Recent BCA Graduate • Front‑End Developer • React • Python</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-left">
+        <h1>Hi — I'm <span style="color:var(--accent1)">THOYYIB</span></h1>
+        <p class="lead">Front‑End Developer specialized in React.js and Tailwind CSS. I build responsive, accessible web apps with polished UIs and practical UX. Currently open to full‑time or trainee roles across India.</p>
+        <div class="cta">
+          <button class="btn" onclick="document.getElementById('projects').scrollIntoView({behavior:'smooth'})">View Projects</button>
+          <button class="btn ghost" onclick="downloadResume()">Download Résumé (PDF)</button>
+        </div>
+
+        <div style="margin-top:22px">
+          <div style="font-weight:800;margin-bottom:8px">Top Skills</div>
+          <div class="skills">
+            <div class="skill">React.js</div>
+            <div class="skill">Tailwind CSS</div>
+            <div class="skill">HTML5</div>
+            <div class="skill">CSS3</div>
+            <div class="skill">JavaScript (ES6+)</div>
+            <div class="skill">Python</div>
+          </div>
+        </div>
+
+        <div style="margin-top:18px;font-size:13px;color:var(--muted)">
+          <strong>Email:</strong> <a href="mailto:thoyyibcherur@gmail.com">thoyyibcherur@gmail.com</a> &nbsp; • &nbsp; <strong>Phone:</strong> +91 97462 85910
+          <div style="margin-top:6px"><a href="https://github.com/sparrow-4" target="_blank">GitHub</a> • <a href="https://linkedin.com/in/thoyyib-cherur-8153a3262" target="_blank">LinkedIn</a></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <canvas id="scene"></canvas>
+      </div>
+    </section>
+
+    <section id="projects">
+      <h2>Selected Projects</h2>
+      <div class="grid">
+        <div class="proj">
+          <h3>Scottin.dot — E‑Commerce Web App</h3>
+          <div class="meta">React.js • Tailwind • API Integration — 09/2025 – 10/2025</div>
+          <p class="lead" style="margin-top:8px">Responsive e‑commerce platform with category sorting, cart, and secure checkout. Deployed on Vercel.</p>
+          <div style="margin-top:8px"><a href="https://scottin-dot-afnx.vercel.app/" target="_blank">Live</a> • <a href="https://github.com/sparrow-4/Sable" target="_blank">Code</a></div>
+        </div>
+
+        <div class="proj">
+          <h3>InoVest — Pitch Connect</h3>
+          <div class="meta">Flutter • Firebase — 08/2024 – 01/2025</div>
+          <p class="lead" style="margin-top:8px">College project connecting entrepreneurs with investors. Focused on clean UI and intuitive navigation.</p>
+        </div>
+
+        <div class="proj">
+          <h3>Sable — Fintech Web App</h3>
+          <div class="meta">React.js • Tailwind — 05/2025</div>
+          <p class="lead" style="margin-top:8px">Crypto insights and pricing dashboard with futuristic UI and responsive layout.</p>
+          <div style="margin-top:8px"><a href="https://sabless.netlify.app/" target="_blank">Live</a> • <a href="https://github.com/sparrow-4/Sable" target="_blank">Code</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" style="margin-top:22px">
+      <h2>Experience & Education</h2>
+      <div class="two-col">
+        <div class="about-card">
+          <h3>Web Development Training — KINFRA & Scantech</h3>
+          <div class="meta">06/2025 – 12/2025 • Kozhikode, Kerala</div>
+          <p class="lead" style="margin-top:8px">Completed six months of structured, industry-oriented training in full-stack web development. Built responsive applications using React, Tailwind, HTML, CSS, and JavaScript. Gained hands-on experience with version control and API integration.</p>
+        </div>
+
+        <div class="about-card">
+          <h3>BCA — PPTM Arts & Science College</h3>
+          <div class="meta">06/2022 – 05/2025 • Cherur, Malappuram</div>
+          <p class="lead" style="margin-top:8px">Degree in computer applications with practical projects in web and mobile UI development.</p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px" class="two-col">
+        <div class="about-card">
+          <h3>Certificates & Achievements</h3>
+          <ul style="margin:8px 0;color:var(--muted)">
+            <li>Completed training program in web development (KINFRA & Scantech)</li>
+            <li>Delivered 2 client projects and 2 independent projects before graduation</li>
+            <li>Certificate: Building with Artificial Intelligence</li>
+          </ul>
+        </div>
+
+        <div class="about-card">
+          <h3>Tools & Workflow</h3>
+          <p class="meta">Git • GitHub • REST APIs • Vercel • Netlify • Agile</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" style="margin-top:22px">
+      <h2>Contact</h2>
+      <p class="lead">Open to full-time or trainee roles across India. Email: <a href="mailto:thoyyibcherur@gmail.com" style="color:var(--accent2)">thoyyibcherur@gmail.com</a></p>
+    </section>
+
+    <footer>
+      © <span id="year"></span> MUHAMMED THOYYIB KK — Built with purpose
+    </footer>
+  </div>
+
+  <!-- Three.js for 3D hero + interactive particles -->
+  <!-- <script src="https://unpkg.com/three@0.158.0/build/three.min.js"></script> -->
+   
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Particle background (canvas 2D fallback)
+    const pBg = document.getElementById('particleBg');
+    const pCtx = pBg.getContext('2d');
+    function resizeBg(){pBg.width = innerWidth; pBg.height = innerHeight}
+    window.addEventListener('resize', resizeBg); resizeBg();
+    const particles=[]; for(let i=0;i<120;i++){particles.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.8+0.4,vx:(Math.random()-0.5)*0.2,vy:(Math.random()-0.5)*0.2,alpha:Math.random()*0.6+0.2})}
+    function drawBg(){pCtx.clearRect(0,0,pBg.width,pBg.height); for(const p of particles){p.x+=p.vx; p.y+=p.vy; if(p.x<0)p.x=pBg.width; if(p.x>pBg.width)p.x=0; if(p.y<0)p.y=pBg.height; if(p.y>pBg.height)p.y=0; pCtx.beginPath(); pCtx.fillStyle='rgba(120,130,255,'+p.alpha+')'; pCtx.arc(p.x,p.y,p.r,0,Math.PI*2); pCtx.fill();} requestAnimationFrame(drawBg)}
+    requestAnimationFrame(drawBg);
+
+    // Three.js scene
+    const canvas = document.getElementById('scene');
+    const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+    camera.position.z = 4;
+
+    // glassy 3D object: lathe + custom gradient material
+    const group = new THREE.Group();
+    scene.add(group);
+
+    const geom = new THREE.TorusKnotGeometry(0.9, 0.25, 320, 24);
+    const mat = new THREE.MeshStandardMaterial({color:0xffffff, metalness:0.5, roughness:0.15, emissive:0x07122b, envMapIntensity:0.6, transmission:0.6, transparent:true, opacity:0.95});
+    const mesh = new THREE.Mesh(geom, mat);
+    group.add(mesh);
+
+    // subtle ring
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(1.6,0.02,16,120), new THREE.MeshBasicMaterial({color:0x7c3aed,opacity:0.08,transparent:true}));
+    ring.rotation.x = Math.PI/2; scene.add(ring);
+
+    // lights
+    const l1 = new THREE.PointLight(0x7c3aed, 1.2, 10); l1.position.set(5,2,5); scene.add(l1);
+    const l2 = new THREE.PointLight(0x06b6d4, 0.9, 10); l2.position.set(-4,-2,5); scene.add(l2);
+    const amb = new THREE.AmbientLight(0x22324a, 0.6); scene.add(amb);
+
+    function resize(){
+      const rect = canvas.getBoundingClientRect();
+      if(rect.width === 0 || rect.height === 0) return;
+      renderer.setSize(rect.width, rect.height, false);
+      camera.aspect = rect.width / rect.height; camera.updateProjectionMatrix();
+    }
+
+    // remove pointer parallax — object moves on its own
+    function animate(t){ t *= 0.001; mesh.rotation.x = 0.5*Math.sin(t*0.6); mesh.rotation.y += 0.004; mesh.rotation.z = 0.15*Math.sin(t*0.3);
+      group.position.x = Math.sin(t*0.3)*0.2; group.position.y = Math.cos(t*0.25)*0.15; ring.rotation.z += 0.002;
+      resize(); renderer.render(scene, camera); requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+
+    // Project card tilt effect
+    document.querySelectorAll('.proj').forEach(card=>{
+      card.addEventListener('mousemove', e=>{
+        const rect = card.getBoundingClientRect(); const x = (e.clientX - rect.left) / rect.width; const y = (e.clientY - rect.top) / rect.height;
+        const rx = (y - 0.5) * 8; const ry = (x - 0.5) * 12;
+        card.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      card.addEventListener('mouseleave', ()=>{card.style.transform='translateY(0) rotateX(0) rotateY(0)'});
+    });
+
+    // Resume download: try to trigger the uploaded PDF from server path if available, otherwise fallback to text
+    function downloadResume(){
+      // Fallback: download a plain text summary
+      const resumeText = `MUHAMMED THOYYIB KK
+Front-End Developer | React | Python
+Email: thoyyibcherur@gmail.com
+Phone: +91 97462 85910
+
+Summary:
+Front-End Developer specialized in React.js and Tailwind CSS, completed 6 months training at KINFRA & Scantech. Built and deployed 4+ projects including client-based e-commerce and fintech web apps.`;
+      const blob = new Blob([resumeText], {type:'text/plain'});
+      const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href=url; a.download='MUHAMMED-THOYYIB-Resume.txt'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+    window.downloadResume = downloadResume;
+  </script>
+</body>
+</html>

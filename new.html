@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Yabi - Web Developer &amp; Graphic Designer Portfolio</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#7f13ec",
+            "background-light": "#f7f6f8",
+            "background-dark": "#191022",
+          },
+          fontFamily: {
+            "display": ["Space Grotesk", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "2rem",
+            "xl": "3rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      background-color: #191022;
+      /* Fallback for browsers that don't support TW JIT */
+    }
+  </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display text-gray-300">
+<div class="relative w-full overflow-x-hidden">
+<!-- Hero Section -->
+<div class="relative flex min-h-screen w-full flex-col items-center justify-center p-4 @container" style="background-image: radial-gradient(circle at top right, rgba(127, 19, 236, 0.15), transparent 40%), radial-gradient(circle at bottom left, rgba(0, 255, 255, 0.1), transparent 30%);">
+<div class="flex min-h-[480px] flex-col items-center justify-center gap-6 rounded-xl bg-cover bg-center bg-no-repeat p-4 text-center @[480px]:gap-8" data-alt="Abstract 3D geometric shape with subtle neon glow on a dark background">
+<div class="flex flex-col gap-2">
+<h1 class="text-4xl font-bold leading-tight tracking-tighter text-white @[480px]:text-6xl @[480px]:font-bold @[480px]:leading-tight">
+            Hi, I'm Yabi — Web Developer &amp; Graphic Designer.
+          </h1>
+<h2 class="text-base font-normal leading-normal text-slate-300 @[480px]:text-lg @[480px]:font-normal @[480px]:leading-normal">
+            I design and build beautiful, modern websites and applications.
+          </h2>
+</div>
+<div class="flex flex-wrap justify-center gap-3">
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary px-4 py-2 text-sm font-bold leading-normal tracking-[0.015em] text-white transition-transform duration-300 hover:scale-105 @[480px]:h-12 @[480px]:px-5 @[480px]:text-base">
+<span class="truncate">View Projects</span>
+</button>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-white/10 px-4 py-2 text-sm font-bold leading-normal tracking-[0.015em] text-white backdrop-blur-sm transition-transform duration-300 hover:scale-105 hover:bg-white/20 @[480px]:h-12 @[480px]:px-5 @[480px]:text-base">
+<span class="truncate">Download Resume</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Skills Section -->
+<div class="w-full space-y-8 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+<h4 class="text-center text-sm font-bold uppercase leading-normal tracking-widest text-primary/70">My Toolkit</h4>
+<div class="flex flex-wrap items-center justify-center gap-3 p-3">
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-white/10 bg-white/5 px-4 backdrop-blur-sm">
+<p class="text-sm font-medium leading-normal text-white">HTML</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-white/10 bg-white/5 px-4 backdrop-blur-sm">
+<p class="text-sm font-medium leading-normal text-white">CSS</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-white/10 bg-white/5 px-4 backdrop-blur-sm">
+<p class="text-sm font-medium leading-normal text-white">JavaScript</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-white/10 bg-white/5 px-4 backdrop-blur-sm">
+<p class="text-sm font-medium leading-normal text-white">React</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-white/10 bg-white/5 px-4 backdrop-blur-sm">
+<p class="text-sm font-medium leading-normal text-white">Figma</p>
+</div>
+<div class="flex h-10 shrink-0 items-center justify-center gap-x-2 rounded-full border border-white/10 bg-white/5 px-4 backdrop-blur-sm">
+<p class="text-sm font-medium leading-normal text-white">Graphic Design</p>
+</div>
+</div>
+</div>
+<!-- Projects Section -->
+<div class="w-full space-y-12 px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+<h4 class="text-center text-sm font-bold uppercase leading-normal tracking-widest text-primary/70">Selected Work</h4>
+<div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-1 lg:grid-cols-2">
+<!-- Project Card 1 -->
+<div class="group transform-gpu rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition-all duration-300 [perspective:1000px] hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+<div class="h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(5deg)_rotateX(5deg)]">
+<div class="flex flex-col items-stretch justify-start">
+<div class="aspect-video w-full rounded-lg bg-cover bg-center bg-no-repeat shadow-lg shadow-black/30" data-alt="Screenshot of the InoVest - Pitch Connect platform UI." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMEIYaCvSAQ0A6H08-vWOcU_JHhn0PCgKRSHd4e6-sRcKj4uR8wHgbxzrjU5TBBQkXpuE8a72VVIwys9yDX7c-VZujYAIflu2Sc4z8-6kaT-AixHl5PeVPmDdL80MfQ0fL22YCm_WkzhdcAcHaZJRjXLnBuL3djEg5zhMjz7v_GInqsQNWY0Iskrf_i2dkdWtOVcN2Vb6t4TQyisJjz70BpdeaE1gjNTb6RDXWt61X2dmyzWxHwjJrJWhLijcPll9Mnx9lzr7SdM4a");'></div>
+<div class="flex grow flex-col items-stretch justify-center gap-2 py-4">
+<p class="text-lg font-bold leading-tight tracking-tight text-white">InoVest — Pitch Connect</p>
+<div class="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-base font-normal leading-normal text-slate-400">A platform connecting innovators with investors.</p>
+<p class="text-sm font-normal leading-normal text-slate-500">React, Firebase, Figma</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary px-4 py-2 text-sm font-medium leading-normal text-white transition-transform duration-300 hover:scale-105">
+<span class="truncate">View Project</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group transform-gpu rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition-all duration-300 [perspective:1000px] hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+<div class="h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(5deg)_rotateX(-5deg)]">
+<div class="flex flex-col items-stretch justify-start">
+<div class="aspect-video w-full rounded-lg bg-cover bg-center bg-no-repeat shadow-lg shadow-black/30" data-alt="Mockup of the Bank Accounting Demo mobile app." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuA8FM1kYbJlExEy8rXNPFCH7u3i_4D3bVLo52kvK5Km-ek_DOXEqeQW-oYn-WP8g1AI1StqEv11SFiVCZVpiuyDtpFtgXA4-8jeUxcX2U2LjN1tgvHT_PKf1Sj9eRwBjG7PKN-P4LxUC4_01F29XwlB501_SRJsyYiKEAR-Ssl1ltXQgvJODfDBRngncSXH3q9CN2mXWLgIjaQK-rMR7IvDB5ry34Fm3Q73qZqEtJkfyzOHvCX-pmiY_qYeRgihWgExG0jn9QkAoOop");'></div>
+<div class="flex grow flex-col items-stretch justify-center gap-2 py-4">
+<p class="text-lg font-bold leading-tight tracking-tight text-white">Bank Accounting Demo</p>
+<div class="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-base font-normal leading-normal text-slate-400">A mobile application demonstrating bank accounting features.</p>
+<p class="text-sm font-normal leading-normal text-slate-500">Flutter</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary px-4 py-2 text-sm font-medium leading-normal text-white transition-transform duration-300 hover:scale-105">
+<span class="truncate">View Project</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Card 3 -->
+<div class="group transform-gpu rounded-lg border border-white/10 bg-white/5 p-4 backdrop-blur-sm transition-all duration-300 [perspective:1000px] hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20 lg:col-span-2">
+<div class="h-full w-full transition-transform duration-500 [transform-style:preserve-3d] group-hover:[transform:rotateY(-2.5deg)_rotateX(5deg)]">
+<div class="flex flex-col items-stretch justify-start @[640px]:flex-row @[640px]:items-start">
+<div class="aspect-video w-full flex-shrink-0 @[640px]:aspect-square @[640px]:w-1/2 rounded-lg bg-cover bg-center bg-no-repeat shadow-lg shadow-black/30" data-alt="UI/UX design of the Disaster Response Coordination System." style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuD-ghK6lPRTTHILmeS0zB1h_Rwe6VSDqeNcYJDghh53--KaeKXFvXPOSTVQAqD95tVEXaUXpUX9u_Bz5bPPYA5H2ias7yvKPsQqXX39_j9QLJXAV3z0DMZps5wAGh9PUgAZsyPeEIZhI_Xt3TVtJy1RRV_oAFNZNBjyXhJi4BN60rL20m7f97BU8d-2wU0ZJkg1ioJf0lx6vdVapjSAxPYmtBqsGMGnzbAtuTZIZD6mUA9UFMJm5t_fuE2TQXdb4lej4VKg-4NxK_NE");'></div>
+<div class="flex w-full grow flex-col items-stretch justify-center gap-2 py-4 @[640px]:px-6 @[640px]:py-2">
+<p class="text-lg font-bold leading-tight tracking-tight text-white">Disaster Response Coordination System</p>
+<div class="flex flex-col items-start gap-4 sm:flex-row sm:items-end sm:justify-between">
+<div class="flex flex-col gap-1">
+<p class="text-base font-normal leading-normal text-slate-400">A web-based system for coordinating disaster response efforts.</p>
+<p class="text-sm font-normal leading-normal text-slate-500">Frontend, UI/UX</p>
+</div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-full bg-primary px-4 py-2 text-sm font-medium leading-normal text-white transition-transform duration-300 hover:scale-105">
+<span class="truncate">View Project</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- About Section -->
+<div class="w-full px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+<div class="mx-auto max-w-3xl text-center">
+<h4 class="text-sm font-bold uppercase leading-normal tracking-widest text-primary/70">About Me</h4>
+<p class="mt-4 text-xl leading-relaxed text-slate-300 sm:text-2xl">
+          I'm a web developer and graphic designer focusing on creating clean, usable digital experiences. I convert rough ideas into polished interfaces with practical UX and modern visuals.
+        </p>
+</div>
+</div>
+<!-- Contact Section -->
+<div class="w-full px-4 py-16 sm:px-6 lg:px-8 lg:py-24" style="background-image: radial-gradient(circle at top center, rgba(127, 19, 236, 0.1), transparent 50%);">
+<div class="mx-auto max-w-3xl text-center">
+<h4 class="text-sm font-bold uppercase leading-normal tracking-widest text-primary/70">Get In Touch</h4>
+<p class="mt-4 text-xl leading-relaxed text-slate-300 sm:text-2xl">
+          Want to work together? Email me at:
+        </p>
+<a class="mt-2 inline-block text-xl font-medium text-white transition-colors hover:text-primary sm:text-2xl" href="mailto:your-email@example.com">
+          your-email@example.com
+        </a>
+</div>
+</div>
+</div>
+</body></html>
